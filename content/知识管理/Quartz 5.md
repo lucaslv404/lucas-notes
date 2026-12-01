@@ -2,8 +2,6 @@
 tags:
   - 知识管理
   - 数字花园
-  - 静态站点
-  - obsidian
 aliases:
   - Quartz
   - quartz
@@ -61,7 +59,7 @@ npx quartz sync           # 推送到 GitHub
 
 ## 与 Docusaurus 对比
 
-| 维度 | Quartz 5 | Docusaurus 3.10 |
+| 维度 | Quartz 5 | [Docusaurus](https://docusaurus.io/zh-CN/docs) 3.10 |
 |---|---|---|
 | 定位 | 个人笔记 / 数字花园，单作者 | 文档站框架，团队 + 多产品线 |
 | 内容格式 | Markdown + Obsidian 语法 | MDX（可嵌 React 组件） |
@@ -104,3 +102,8 @@ npx quartz sync           # 推送到 GitHub
 - 案例展示：https://quartz.jzhao.xyz/showcase
 - 社区：https://discord.gg/cRFFHYye7t
 
+## FAQ
+
+### 本地 `build --serve` 新增页面后预览页看不到
+
+Explorer 文件树和图谱依赖浏览器缓存的 `contentIndex.json`，新增笔记后普通刷新可能仍命中旧缓存。按住 `Shift` 点击浏览器刷新按钮（或 `Cmd + Shift + R` 强制刷新）即可显示。

@@ -1,0 +1,6 @@
+---
+tags:
+  - Processor
+  - GPU
+  - Qualcomm
+---

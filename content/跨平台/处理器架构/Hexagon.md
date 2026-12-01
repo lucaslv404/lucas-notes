@@ -1,0 +1,6 @@
+---
+tags:
+  - Processor
+  - DSP
+  - Qualcomm
+---
