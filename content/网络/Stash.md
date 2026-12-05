@@ -1,7 +1,5 @@
 ## 简介
 
-> 晨涵推荐的 [[Tailscale]] 和 [[Shadowrocket]] 同时代理的解决方案。
-
 [Stash](https://stash.wiki/) 是完全兼容 Clash 配置标准的自研加强型内核，覆盖 iOS、tvOS、macOS 与 visionOS。你现有的配置无需改动即可使用，并可用上标准之外的增强能力。
 
 此外，基于 Apple 平台特性，Stash 在 Clash Premium 功能基础上额外提供了以下特性：
@@ -21,6 +19,16 @@
 港区 App Store 价格：HKD 48。
 
 ## 兼容[[Tailscale]]
+
+**不建议使用**：直到12/5，Stash 内置的 Tailscale 版本为 `1.104.1-Stash(5.0.0)`，存在已知的安全漏洞。Tailscale 官方最新版本为 1.106.3。
+
+### 通过覆写配置
+
+App里手动添加：覆写->新建覆写入->本地代理->Tailscale->登陆，然后跳转浏览器登陆你的Tailscale账号并Approve授权即可
+
+![[Pasted image 20261205224255.png|230]]![[Pasted image 20261205224402.png|230]]![[Pasted image 20261205224441.png|230]]![[Pasted image 20261205224528.png|230]]![[Pasted image 20261205224605.png|230]]
+
+### 通过配置文件
 
 参考[配置示例](https://stash.wiki/configuration/example-config) 添加配置接入：
 
