@@ -20,9 +20,9 @@ Tailscale 构建了一个点对点的网格网络（称为 tailnet）。不过�
 
 Tailscale 方法尽可能避免集中化，因此既[能实现更高的吞吐量](https://tailscale.com/blog/more-throughput) ，也降低延迟，因为网络流量可以直接在设备之间流动。此外，去中心化通过减少单点故障提高了稳定性和可靠性。
 
-### NAT遍历
+### NAT穿透
 
-两个节点都位于不同的NAT防火墙内也可以正常通信，具体的细节待展开：[NAT 穿越机制如何运作](https://tailscale.com/blog/how-nat-traversal-works) 。
+两个节点都位于不同的NAT防火墙内也可以正常通信，具体的细节待展开：[NAT 穿透机制如何运作](https://tailscale.com/blog/how-nat-traversal-works) 。
 
 目前可以说的是，Tailscale 采用了多种非常先进的技术，基于互联网 [STUN](https://tools.ietf.org/html/rfc5389) 和 [ICE](https://tools.ietf.org/html/rfc8445) 标准，使这些连接得以正常运作，尽管你可能认为这不可能实现。这避免了对防火墙配置或任何面向公众开放端口的需求，从而大大降低了人为错误的可能性。
 
@@ -44,13 +44,13 @@ DERP服务器无法解密转发的流量，因为Tailscale私钥只在生成时�
 
 参与组网的设备称作 **节点（Node）** ，这些设备上运行 [开源的节点软件](https://github.com/tailscale/tailscale) 跟 **协调服务器（Coordination Server）** 通信，实现在节点之间分享[[非对称加密#公钥|公钥]]。
 
-注意：节点之间的主要流量并不经过协调服务器。而是点对点传输，或者
+注意：节点之间的主要流量并不经过协调服务器。而是点对点传输，或者经过[[#DERP中继服务器]]转发加密流量。
 
 ![[Pasted image 20261205174934.png]]
 
 ### DERP中继服务器
 
-在NAT穿透不管用时，Tailscale通过中继服务器在节点之间转发加密的流量。
+在NAT穿透不管用时，Tailscale通过中继服务器在节点之间转发加密的流量。工作原理见[[#加密 TCP 中继（DERP）]]
 
 ## 安全漏洞
 
